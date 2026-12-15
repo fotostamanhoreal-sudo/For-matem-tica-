@@ -2,90 +2,278 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Formulário Matemático · Fórmulas, constantes e figuras matemáticas</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Formulário Matemático · Fórmulas com exemplo e cálculo</title>
+<meta name="description" content="Fórmulas de álgebra, geometria, trigonometria e matemática financeira, cada uma com um exemplo numérico. Quatro delas calculam no navegador, sem cadastro.">
 <link rel="canonical" href="https://fotostamanhoreal-sudo.github.io/For-matem-tica-/">
 <link rel="alternate" hreflang="pt-BR" href="https://fotostamanhoreal-sudo.github.io/For-matem-tica-/">
 <meta name="robots" content="index, follow, max-image-preview:large">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="pt_BR">
 <meta property="og:site_name" content="Formulário Matemático">
-<meta property="og:title" content="Formulário Matemático · Fórmulas, constantes e figuras matemáticas">
-<meta property="og:description" content="Formulário matemático online com fórmulas, constantes, figuras e exportação PDF.">
+<meta property="og:title" content="Formulário Matemático · Fórmulas com exemplo e cálculo">
+<meta property="og:description" content="Álgebra, geometria e trigonometria com exemplo numérico. O cálculo fica no seu navegador.">
 <meta property="og:url" content="https://fotostamanhoreal-sudo.github.io/For-matem-tica-/">
 <meta name="twitter:card" content="summary">
-<meta name="twitter:title" content="Formulário Matemático · Fórmulas, constantes e figuras matemáticas">
-<meta name="twitter:description" content="Formulário matemático online com fórmulas, constantes, figuras e exportação PDF.">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebSite", "name": "Formulário Matemático", "url": "https://fotostamanhoreal-sudo.github.io/For-matem-tica-/", "description": "Formulário matemático online com fórmulas, constantes, figuras e exportação PDF.", "inLanguage": "pt-BR"}</script>
-
-<meta name="description" content="Formulário matemático online com fórmulas, constantes, figuras e exportação PDF.">
+<meta name="twitter:title" content="Formulário Matemático">
+<meta name="twitter:description" content="Fórmulas com exemplo e cálculo no navegador, sem cadastro.">
+<meta name="theme-color" content="#f3efe4">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Formulário Matemático","url":"https://fotostamanhoreal-sudo.github.io/For-matem-tica-/","inLanguage":"pt-BR","educationalLevel":"Ensino médio","description":"Fórmulas de álgebra, geometria, trigonometria e matemática financeira com exemplo numérico.","isAccessibleForFree":true}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,520;7..72,680&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#0f172a;--card:#1e293b;--text:#f1f5f9;--muted:#94a3b8;--accent:#38bdf8;--line:#334155}
-*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--text);line-height:1.6}
-.wrap{max-width:960px;margin:0 auto;padding:24px}
-header{padding:32px 0 16px;border-bottom:1px solid var(--line);margin-bottom:24px}
-h1{margin:0 0 8px;font-size:clamp(1.8rem,4vw,2.6rem)}
-.lead{color:var(--muted);margin:0}
-.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px;margin-bottom:16px}
-h2{margin:0 0 12px;font-size:1.25rem;color:var(--accent)}
-ul{margin:0;padding-left:1.2em}li{margin:6px 0}
-.muted{color:var(--muted)}
-footer{margin-top:40px;padding:20px 0;border-top:1px solid var(--line);color:var(--muted);font-size:.9rem}
-a{color:var(--accent)}
+:root{--paper:#f3efe4;--ink:#1c1915;--muted:#5e584e;--line:#ddd4c4;--card:#fffdf8;--green:#1e5c40;--green2:#e7f2eb}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font:1.05rem/1.5 "Source Sans 3",system-ui,sans-serif}
+a{color:var(--green)}
+.wrap{width:min(760px,100% - 2rem);margin:0 auto}
+header{padding:1.4rem 0 0.6rem}
+.mark{display:flex;align-items:center;gap:0.7rem;font-weight:700}
+.mark svg{flex:none}
+h1{font-family:Literata,Georgia,serif;font-size:clamp(2rem,7vw,3.1rem);line-height:1.05;font-weight:680;letter-spacing:-0.03em;margin:0.7rem 0 0.4rem}
+.lead{color:var(--muted);margin:0 0 1rem;max-width:38rem}
+.search{position:sticky;top:0;z-index:2;background:color-mix(in srgb,var(--paper) 92%,transparent);backdrop-filter:blur(8px);padding:0.6rem 0 0.7rem}
+.search input{width:100%;font:1rem/1.2 inherit;padding:0.85rem 0.9rem;border:1px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink)}
+.chips{display:flex;gap:0.4rem;flex-wrap:wrap;margin-top:0.55rem}
+.chips button{font:600 0.85rem/1 inherit;border:1px solid var(--line);background:transparent;color:var(--ink);border-radius:999px;padding:0.45rem 0.7rem}
+.chips button.on{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.formula{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:1rem 1rem 0.9rem;margin:0 0 0.75rem}
+.formula h2{font-family:Literata,Georgia,serif;font-size:1.35rem;margin:0}
+.tag{font-size:0.72rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--green)}
+.eq{font-family:Literata,Georgia,serif;font-size:1.25rem;background:var(--green2);border-radius:10px;padding:0.7rem 0.8rem;margin:0.7rem 0}
+.when{margin:0.2rem 0 0.6rem;color:var(--muted)}
+.ex{margin:0;font-size:0.98rem}
+figure{margin:0.6rem 0;color:var(--green)}
+.calc{display:grid;grid-template-columns:repeat(3,1fr);gap:0.45rem;margin-top:0.7rem}
+.calc label{font-size:0.8rem;font-weight:700;display:flex;flex-direction:column;gap:0.2rem}
+.calc input{font:1rem/1.2 inherit;padding:0.55rem;border:1px solid var(--line);border-radius:8px;width:100%;background:#fff}
+.calc button,.share a,button.ghost{font:700 0.95rem/1 inherit;background:var(--green);color:#fff;border:0;border-radius:999px;padding:0.75rem 1rem;text-decoration:none;display:inline-block}
+.out{grid-column:1/-1;margin:0;font-weight:600}
+.empty{display:none;color:var(--muted)}
+.share,.note{margin:1.2rem 0 2rem}
+.share p,.note{color:var(--muted);font-size:0.95rem}
+footer{border-top:1px solid var(--line);padding:1rem 0 2rem;color:var(--muted);font-size:0.9rem}
+@media(max-width:640px){.calc{grid-template-columns:1fr 1fr}.calc button{grid-column:1/-1}}
+@media print{.search,.share,footer button{display:none!important}body{background:#fff}.formula{break-inside:avoid}}
 </style>
 </head>
 <body>
 <div class="wrap">
 <header>
-<h1>Formulário Matemático</h1>
-<p class="lead">Fórmulas, constantes e figuras matemáticas em um só lugar.</p>
+<div class="mark">
+<svg width="36" height="36" viewBox="0 0 36 36" aria-hidden="true"><rect x="1" y="1" width="34" height="34" rx="8" fill="#1e5c40"/><path d="M8 26 L18 8 L28 26 Z" fill="none" stroke="#f3efe4" stroke-width="1.7"/><circle cx="24" cy="14" r="3.2" fill="none" stroke="#f3efe4" stroke-width="1.7"/></svg>
+<span>Formulário</span>
+</div>
+<h1>A fórmula, o exemplo e a conta.</h1>
+<p class="lead">Álgebra, geometria, trigonometria e duas fórmulas de juro. Onde a conta é curta, ela roda aqui. Nada é enviado para um servidor.</p>
 </header>
-
-<div class="card">
-<h2>Álgebra</h2>
-<ul>
-<li>Equação do 2º grau: x = [-b ± √(b²-4ac)] / 2a</li>
-<li>Binômio de Newton: (a+b)ⁿ = Σ C(n,k) aⁿ⁻ᵏ bᵏ</li>
-<li>Fatoração: a² - b² = (a-b)(a+b)</li>
-</ul>
+<div class="search">
+<label class="tag" for="q">Buscar</label>
+<input id="q" type="search" placeholder="Ex.: Bhaskara, círculo, juros" autocomplete="off">
+<div class="chips" role="tablist">
+<button type="button" class="on" data-tag="todas">Tudo</button>
+<button type="button" data-tag="algebra">Álgebra</button>
+<button type="button" data-tag="geometria">Geometria</button>
+<button type="button" data-tag="trigonometria">Trigonometria</button>
+<button type="button" data-tag="financeira">Financeira</button>
 </div>
-
-<div class="card">
-<h2>Geometria</h2>
-<ul>
-<li>Área do círculo: A = πr²</li>
-<li>Área do triângulo: A = (b·h)/2</li>
-<li>Teorema de Pitágoras: a² + b² = c²</li>
-<li>Volume da esfera: V = (4/3)πr³</li>
-</ul>
 </div>
+<p class="empty" id="empty">Nenhuma fórmula com esse texto. Tente “área”, “delta” ou “alqueire” não mora aqui: medida de terra está no conversor rural.</p>
 
-<div class="card">
-<h2>Trigonometria</h2>
-<ul>
-<li>sen²θ + cos²θ = 1</li>
-<li>Lei dos senos: a/senA = b/senB = c/senC</li>
-<li>Lei dos cossenos: c² = a² + b² - 2ab·cosC</li>
-</ul>
-</div>
+<article class="formula" data-tags="algebra" data-text="bhaskara equacao segundo grau delta raizes">
+<p class="tag">Álgebra</p>
+<h2>Equação do 2º grau</h2>
+<p class="eq">x = (−b ± √(b² − 4ac)) / (2a)</p>
+<p class="when">Para ax² + bx + c = 0, com a diferente de zero. O que está dentro da raiz se chama delta. Delta negativo: não há raiz real.</p>
+<p class="ex">Exemplo: x² − 5x + 6 = 0. Aqui a = 1, b = −5, c = 6. Delta = 1. As raízes são 2 e 3.</p>
+<form class="calc" data-calc="bhaskara">
+<label>a <input name="a" inputmode="decimal" value="1"></label>
+<label>b <input name="b" inputmode="decimal" value="-5"></label>
+<label>c <input name="c" inputmode="decimal" value="6"></label>
+<button type="submit">Calcular raízes</button>
+<p class="out" role="status"></p>
+</form>
+</article>
 
-<div class="card">
-<h2>Constantes</h2>
-<ul>
-<li>π ≈ 3,1415926535</li>
-<li>e ≈ 2,7182818284</li>
-<li>√2 ≈ 1,4142135623</li>
-<li>φ (ouro) ≈ 1,6180339887</li>
-</ul>
-</div>
+<article class="formula" data-tags="algebra" data-text="produtos notaveis quadrado da soma diferenca fatoracao">
+<p class="tag">Álgebra</p>
+<h2>Produtos notáveis</h2>
+<p class="eq">(a + b)² = a² + 2ab + b²<br>(a − b)² = a² − 2ab + b²<br>a² − b² = (a − b)(a + b)</p>
+<p class="when">Para expandir ou fatorar sem fazer a multiplicação inteira de novo.</p>
+<p class="ex">Exemplo: 15² − 5² = (15 − 5)(15 + 5) = 10 × 20 = 200.</p>
+</article>
 
-<div class="card">
-<p class="muted">Versão completa com figuras interativas e exportação PDF está disponível no ZIP original do repositório e pode ser publicada via drag-and-drop no Netlify (<a href="https://formulario-matematico.netlify.app">formulario-matematico.netlify.app</a>).</p>
-</div>
+<article class="formula" data-tags="algebra" data-text="funcao afim reta inclinacao">
+<p class="tag">Álgebra</p>
+<h2>Função afim</h2>
+<p class="eq">f(x) = mx + b</p>
+<p class="when">m é quanto y muda quando x aumenta 1. b é o valor de y quando x vale 0.</p>
+<p class="ex">Exemplo: f(x) = 2x + 3. f(4) = 11.</p>
+</article>
 
+<article class="formula" data-tags="algebra" data-text="progressao aritmetica pa termo geral">
+<p class="tag">Álgebra</p>
+<h2>Progressão aritmética</h2>
+<p class="eq">aₙ = a₁ + (n − 1) · r</p>
+<p class="when">Quando a diferença entre um termo e o anterior é sempre a mesma razão r.</p>
+<p class="ex">Exemplo: 5, 8, 11, 14… a₁ = 5 e r = 3. O 4º termo é 5 + 3×3 = 14.</p>
+</article>
+
+<article class="formula" data-tags="geometria" data-text="pitagoras triangulo retangulo hipotenusa">
+<p class="tag">Geometria</p>
+<h2>Teorema de Pitágoras</h2>
+<figure aria-hidden="true"><svg width="160" height="100" viewBox="0 0 160 100"><path d="M20 80 H120 V20" fill="none" stroke="#1e5c40" stroke-width="2"/><path d="M20 80 L120 20" stroke="#1e5c40" stroke-width="2"/><text x="66" y="96" font-size="12" fill="#1c1915">b</text><text x="126" y="54" font-size="12" fill="#1c1915">a</text><text x="58" y="46" font-size="12" fill="#1c1915">c</text></svg></figure>
+<p class="eq">a² + b² = c²</p>
+<p class="when">Só no triângulo retângulo. c é o maior lado, oposto ao ângulo reto. a e b são os catetos.</p>
+<p class="ex">Exemplo: catetos 3 e 4. c = √(9 + 16) = 5.</p>
+<form class="calc" data-calc="pitagoras">
+<label>Cateto a <input name="a" inputmode="decimal" value="3"></label>
+<label>Cateto b <input name="b" inputmode="decimal" value="4"></label>
+<button type="submit">Calcular hipotenusa</button>
+<p class="out" role="status"></p>
+</form>
+</article>
+
+<article class="formula" data-tags="geometria" data-text="area triangulo retangulo base altura">
+<p class="tag">Geometria</p>
+<h2>Áreas planas</h2>
+<p class="eq">Retângulo: A = b · h<br>Triângulo: A = (b · h) / 2<br>Trapézio: A = (B + b) · h / 2</p>
+<p class="when">h é a altura perpendicular à base, não o lado inclinado. No trapézio, B e b são as duas bases paralelas.</p>
+<p class="ex">Exemplo: triângulo de base 10 e altura 4. Área = 20.</p>
+<form class="calc" data-calc="triangulo">
+<label>Base <input name="b" inputmode="decimal" value="10"></label>
+<label>Altura <input name="h" inputmode="decimal" value="4"></label>
+<button type="submit">Área do triângulo</button>
+<p class="out" role="status"></p>
+</form>
+</article>
+
+<article class="formula" data-tags="geometria" data-text="circulo area comprimento raio pi esfera cilindro volume">
+<p class="tag">Geometria</p>
+<h2>Círculo, cilindro e esfera</h2>
+<p class="eq">A = π r² &nbsp;&nbsp; C = 2 π r<br>Cilindro: V = π r² h<br>Esfera: V = (4/3) π r³</p>
+<p class="when">r é o raio, metade do diâmetro. Trocar raio por diâmetro é o erro mais comum.</p>
+<p class="ex">Exemplo: raio 2. Área ≈ 12,57. Comprimento ≈ 12,57.</p>
+<form class="calc" data-calc="circulo">
+<label>Raio <input name="r" inputmode="decimal" value="2"></label>
+<button type="submit">Área e comprimento</button>
+<p class="out" role="status"></p>
+</form>
+</article>
+
+<article class="formula" data-tags="trigonometria" data-text="seno cosseno tangente relacao fundamental triangulo retangulo">
+<p class="tag">Trigonometria</p>
+<h2>Seno, cosseno e tangente</h2>
+<p class="eq">sen θ = cateto oposto / hipotenusa<br>cos θ = cateto adjacente / hipotenusa<br>tan θ = cateto oposto / cateto adjacente<br>sen²θ + cos²θ = 1</p>
+<p class="when">No triângulo retângulo, θ é um dos ângulos agudos. A identidade sen² + cos² = 1 vale para qualquer ângulo.</p>
+<p class="ex">Exemplo: no triângulo 3-4-5, o seno do ângulo oposto ao cateto 3 é 3/5 = 0,6.</p>
+</article>
+
+<article class="formula" data-tags="trigonometria" data-text="lei dos senos lei dos cossenos triangulo qualquer">
+<p class="tag">Trigonometria</p>
+<h2>Lei dos senos e dos cossenos</h2>
+<p class="eq">a / sen A = b / sen B = c / sen C<br>c² = a² + b² − 2ab · cos C</p>
+<p class="when">Para um triângulo que não é retângulo. O lado minúsculo fica oposto ao ângulo maiúsculo de mesmo nome. Na lei dos cossenos, C é o ângulo entre os lados a e b.</p>
+</article>
+
+<article class="formula" data-tags="financeira" data-text="juros simples compostos montante porcentagem">
+<p class="tag">Financeira</p>
+<h2>Juros simples e compostos</h2>
+<p class="eq">Simples: M = C · (1 + i · t)<br>Compostos: M = C · (1 + i)ᵗ</p>
+<p class="when">C é o capital, i a taxa e t o tempo. Os dois precisam estar na mesma unidade: 2% ao mês durante um ano é i = 0,02 e t = 12, não t = 1.</p>
+<p class="ex">Exemplo: R$ 100 a 2% ao mês, por 3 meses. Simples: R$ 106. Compostos: R$ 106,12.</p>
+<form class="calc" data-calc="juros">
+<label>Capital <input name="c" inputmode="decimal" value="100"></label>
+<label>Taxa (ex.: 0,02) <input name="i" inputmode="decimal" value="0.02"></label>
+<label>Tempo <input name="t" inputmode="decimal" value="3"></label>
+<button type="submit">Comparar os dois</button>
+<p class="out" role="status"></p>
+</form>
+</article>
+
+<article class="formula" data-tags="algebra geometria" data-text="constantes pi euler raiz de 2 ouro phi">
+<p class="tag">Constantes</p>
+<h2>Quatro números que voltam sempre</h2>
+<p class="eq">π ≈ 3,1415926535<br>e ≈ 2,7182818284<br>√2 ≈ 1,4142135623<br>φ ≈ 1,6180339887</p>
+<p class="when">π entra em círculo e esfera. e é a base do crescimento contínuo e do logaritmo natural. √2 é a diagonal de um quadrado de lado 1. φ = (1 + √5) / 2.</p>
+</article>
+
+<p class="empty" id="empty2" hidden>Nada encontrado.</p>
+<section class="share">
+<h2>Indicar</h2>
+<p>Um formulário de consulta, sem cadastro. Se alguém está em prova ou em lição, o link chega inteiro.</p>
+<p><a id="zap" href="#">Mandar no WhatsApp</a></p>
+</section>
 <footer>
-Formulário Matemático · Conteúdo educacional
+<p>Formulário Matemático · material de estudo. Criado por Guilherme Morais do Nascimento.</p>
+<p>As fórmulas clássicas estão corretas como escritas. Elas não substituem o enunciado de uma prova: leia o que o problema pede antes de aplicar.</p>
 </footer>
 </div>
-<p class="nota-material"><a href="folha.html">Abrir o material de estudo</a></p></body>
+<script>
+const q = document.getElementById('q');
+const chips = [...document.querySelectorAll('.chips button')];
+let tag = 'todas';
+function show() {
+  const term = q.value.trim().toLowerCase();
+  let n = 0;
+  document.querySelectorAll('.formula').forEach(el => {
+    const ok = (tag === 'todas' || el.dataset.tags.split(' ').includes(tag)) && (!term || (el.dataset.text + ' ' + el.innerText).toLowerCase().includes(term));
+    el.hidden = !ok;
+    if (ok) n++;
+  });
+  document.getElementById('empty').style.display = n ? 'none' : 'block';
+}
+chips.forEach(b => b.onclick = () => { chips.forEach(x => x.classList.remove('on')); b.classList.add('on'); tag = b.dataset.tag; show(); });
+q.addEventListener('input', show);
+function num(form, name) {
+  const v = String(form.elements[name].value).trim().replace(',', '.');
+  if (v === '' || Number.isNaN(Number(v))) return null;
+  return Number(v);
+}
+function fmt(n) {
+  if (!Number.isFinite(n)) return 'indefinido';
+  return String(Math.round(n * 1e6) / 1e6).replace('.', ',');
+}
+document.querySelectorAll('.calc').forEach(form => {
+  form.addEventListener('submit', e => {
+    e.preventDefault();
+    const out = form.querySelector('.out');
+    const kind = form.dataset.calc;
+    if (kind === 'bhaskara') {
+      const a = num(form, 'a'), b = num(form, 'b'), c = num(form, 'c');
+      if (a === null || b === null || c === null) { out.textContent = 'Preencha a, b e c com número.'; return; }
+      if (a === 0) { out.textContent = 'Se a vale 0, não é equação do 2º grau.'; return; }
+      const d = b * b - 4 * a * c;
+      if (d < 0) { out.textContent = 'Delta = ' + fmt(d) + '. Não há raiz real.'; return; }
+      const r = Math.sqrt(d);
+      const x1 = (-b + r) / (2 * a), x2 = (-b - r) / (2 * a);
+      out.textContent = 'Delta = ' + fmt(d) + '. Raízes: ' + fmt(x1) + (d === 0 ? ' (raiz dupla).' : ' e ' + fmt(x2) + '.');
+    } else if (kind === 'pitagoras') {
+      const a = num(form, 'a'), b = num(form, 'b');
+      if (a === null || b === null || a <= 0 || b <= 0) { out.textContent = 'Os dois catetos precisam ser números maiores que zero.'; return; }
+      out.textContent = 'Hipotenusa = ' + fmt(Math.sqrt(a * a + b * b)) + '.';
+    } else if (kind === 'triangulo') {
+      const b = num(form, 'b'), h = num(form, 'h');
+      if (b === null || h === null || b <= 0 || h <= 0) { out.textContent = 'Base e altura precisam ser maiores que zero.'; return; }
+      out.textContent = 'Área = ' + fmt((b * h) / 2) + '.';
+    } else if (kind === 'circulo') {
+      const r = num(form, 'r');
+      if (r === null || r <= 0) { out.textContent = 'O raio precisa ser maior que zero.'; return; }
+      out.textContent = 'Área ≈ ' + fmt(Math.PI * r * r) + '. Comprimento ≈ ' + fmt(2 * Math.PI * r) + '.';
+    } else if (kind === 'juros') {
+      const c = num(form, 'c'), i = num(form, 'i'), t = num(form, 't');
+      if (c === null || i === null || t === null || c < 0 || t < 0) { out.textContent = 'Capital, taxa e tempo precisam ser números. Tempo não pode ser negativo.'; return; }
+      const simples = c * (1 + i * t);
+      const compostos = c * Math.pow(1 + i, t);
+      out.textContent = 'Montante simples = ' + fmt(simples) + '. Montante composto = ' + fmt(compostos) + '.';
+    }
+  });
+});
+const url = 'https://fotostamanhoreal-sudo.github.io/For-matem-tica-/';
+const text = 'Formulário de matemática com a fórmula, um exemplo e a conta no navegador: ' + url;
+document.getElementById('zap').href = 'https://wa.me/?text=' + encodeURIComponent(text);
+</script>
+</body>
 </html>
